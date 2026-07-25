@@ -1,0 +1,217 @@
+<%- include('../partials/header') %>
+
+<div class="trip-detail">
+
+  <!-- HERO -->
+  <div class="trip-hero" style="background-image: url('<%= trip.image %>')">
+    <div class="trip-hero-overlay"></div>
+    <div class="trip-hero-content">
+      <a href="/trips" class="back-link">
+        <i class="fa fa-arrow-left"></i> All Trips
+      </a>
+
+      <span class="trip-hero-badge"><%= trip.category %></span>
+
+      <h1><%= trip.title %></h1>
+
+      <p>
+        <i class="fa fa-location-dot"></i> 
+        <%= trip.destination %>, <%= trip.country %>
+      </p>
+
+      <div class="trip-hero-meta">
+        <span>
+          <i class="fa fa-star"></i> 
+          <%= trip.rating %> 
+          (<%= trip.reviewCount || 0 %> reviews)
+        </span>
+
+        <span>
+          <i class="fa fa-clock"></i> 
+          <%= trip.duration %> days
+        </span>
+
+        <span>
+          <i class="fa fa-users"></i> 
+          Max <%= trip.maxGuests %> guests
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="trip-layout">
+
+      <!-- LEFT -->
+      <div class="trip-main">
+
+        <div class="trip-section">
+          <h2>About This Trip</h2>
+          <p><%= trip.description %></p>
+        </div>
+
+        <!-- HIGHLIGHTS -->
+        <% if (trip.highlights && trip.highlights.length > 0) { %>
+        <div class="trip-section">
+          <h2>Highlights</h2>
+          <ul class="highlights-list">
+            <% trip.highlights.forEach(h => { %>
+              <li><i class="fa fa-check"></i> <%= h %></li>
+            <% }) %>
+          </ul>
+        </div>
+        <% } %>
+
+        <!-- INCLUDES -->
+        <% if (trip.includes && trip.includes.length > 0) { %>
+        <div class="trip-section">
+          <h2>What's Included</h2>
+          <div class="includes-grid">
+            <% trip.includes.forEach(inc => { %>
+              <div class="include-item">
+                <i class="fa fa-circle-check"></i> <%= inc %>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+        <% } %>
+
+        <!-- RELATED TRIPS -->
+        <% if (relatedTrips && relatedTrips.length > 0) { %>
+        <div class="trip-section">
+          <h2>Similar Trips</h2>
+          <div class="related-grid">
+            <% relatedTrips.forEach(rt => { %>
+              <a href="/trips/<%= rt._id %>" class="related-card">
+                <div class="related-img" style="background-image: url('<%= rt.image %>')"></div>
+                <div class="related-info">
+                  <h4><%= rt.title %></h4>
+                  <p><i class="fa fa-location-dot"></i> <%= rt.destination %></p>
+                  <strong>$<%= rt.price.toLocaleString() %></strong>
+                </div>
+              </a>
+            <% }) %>
+          </div>
+        </div>
+        <% } %>
+
+      </div>
+
+      <!-- RIGHT: BOOKING -->
+      <div class="booking-card">
+
+        <div class="booking-price">
+          <span>from</span>
+          <strong>$<%= trip.price.toLocaleString() %></strong>
+          <span>/ person</span>
+        </div>
+
+        <% if (user) { %>
+        <form action="/bookings/create" method="POST" class="booking-form">
+
+          <input type="hidden" name="tripId" value="<%= trip._id %>">
+
+          <div class="form-group">
+  <label><i class="fa fa-calendar"></i> Check-in Date</label>
+  <input type="date" name="checkIn" id="checkIn" required min="<%= new Date().toISOString().split('T')[0] %>">
+</div>
+
+<div class="form-group">
+  <label><i class="fa fa-calendar"></i> Check-out Date</label>
+  <input type="date" name="checkOut" id="checkOut" required min="<%= new Date().toISOString().split('T')[0] %>">
+</div>
+
+          <div class="form-group">
+            <label><i class="fa fa-users"></i> Number of Guests</label>
+            <select name="guests" id="guestSelect" required>
+              <% for (let i = 1; i <= trip.maxGuests; i++) { %>
+                <option value="<%= i %>">
+                  <%= i %> <%= i === 1 ? 'Guest' : 'Guests' %>
+                </option>
+              <% } %>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fa fa-comment"></i> Special Requests</label>
+            <textarea name="specialRequests" rows="3"></textarea>
+          </div>
+
+          <div class="price-breakdown">
+            <div class="price-row">
+              <span>
+                $<%= trip.price.toLocaleString() %> × 
+                <span id="guestCount">1</span> guest(s)
+              </span>
+              <span id="totalDisplay">
+                $<%= trip.price.toLocaleString() %>
+              </span>
+            </div>
+
+            <div class="price-total">
+              <strong>Total</strong>
+              <strong id="grandTotal">
+                $<%= trip.price.toLocaleString() %>
+              </strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-book">
+            Book Now <i class="fa fa-arrow-right"></i>
+          </button>
+
+        </form>
+        <% } else { %>
+
+        <div class="booking-login">
+          <p>Please log in to book this trip</p>
+          <a href="/auth/login" class="btn-book">Log In</a>
+        </div>
+
+        <% } %>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const pricePerPerson = Number("<%= trip.price %>") || 0;
+
+const guestSelect = document.getElementById('guestSelect');
+const checkInInput = document.getElementById('checkIn');
+const checkOutInput = document.getElementById('checkOut');
+const guestCount = document.getElementById('guestCount');
+const totalDisplay = document.getElementById('totalDisplay');
+const grandTotal = document.getElementById('grandTotal');
+
+function updatePrice() {
+  const guests = parseInt(guestSelect?.value) || 1;
+  const checkIn = new Date(checkInInput?.value);
+  const checkOut = new Date(checkOutInput?.value);
+  const nights = (checkOut > checkIn)
+    ? Math.round((checkOut - checkIn) / (1000 * 60 * 60 * 24))
+    : 1;
+  const total = pricePerPerson * guests * nights;
+
+  if (guestCount) guestCount.textContent = guests;
+  const formatted = '$' + total.toLocaleString();
+  if (totalDisplay) totalDisplay.textContent = formatted;
+  if (grandTotal) grandTotal.textContent = formatted;
+}
+
+if (guestSelect) guestSelect.addEventListener('change', updatePrice);
+if (checkInInput) checkInInput.addEventListener('change', () => {
+  // auto-set checkOut min to day after checkIn
+  if (checkInInput.value) {
+    const next = new Date(checkInInput.value);
+    next.setDate(next.getDate() + 1);
+    checkOutInput.min = next.toISOString().split('T')[0];
+  }
+  updatePrice();
+});
+if (checkOutInput) checkOutInput.addEventListener('change', updatePrice);
+</script>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,66 @@
+<%- include('../partials/header') %>
+
+<div class="container" style="padding: 6rem 1rem 4rem;">
+  <a href="/dashboard" class="back-link" style="display:inline-flex;align-items:center;gap:.5rem;margin-bottom:2rem;color:var(--accent);font-weight:500;">
+    <i class="fa fa-arrow-left"></i> Back to Dashboard
+  </a>
+
+  <div class="booking-detail-card">
+    <div class="booking-detail-header">
+      <div>
+        <span class="booking-status status-<%= booking.status %>" style="display:inline-flex;align-items:center;gap:.4rem;padding:.4rem 1rem;border-radius:2rem;font-size:.85rem;font-weight:600;margin-bottom:1rem;">
+          <%= booking.status.toUpperCase() %>
+        </span>
+        <h1><%= booking.trip.title %></h1>
+        <p><i class="fa fa-location-dot"></i> <%= booking.trip.destination %>, <%= booking.trip.country %></p>
+      </div>
+      <div class="booking-ref-box">
+        <span>Booking Reference</span>
+        <strong><%= booking.bookingRef %></strong>
+      </div>
+    </div>
+
+    <div class="booking-detail-img" style="background-image: url('<%= booking.trip.image %>')"></div>
+
+    <div class="booking-detail-grid">
+      <div class="bd-item">
+        <i class="fa fa-calendar"></i>
+        <div><span>Travel Date</span><strong><%= new Date(booking.travelDate).toLocaleDateString('en-US', {weekday:'long', year:'numeric', month:'long', day:'numeric'}) %></strong></div>
+      </div>
+      <div class="bd-item">
+        <i class="fa fa-users"></i>
+        <div><span>Guests</span><strong><%= booking.guests %> person<%= booking.guests > 1 ? 's' : '' %></strong></div>
+      </div>
+      <div class="bd-item">
+        <i class="fa fa-clock"></i>
+        <div><span>Duration</span><strong><%= booking.trip.duration %> days</strong></div>
+      </div>
+      <div class="bd-item">
+        <i class="fa fa-dollar-sign"></i>
+        <div><span>Total Price</span><strong>$<%= booking.totalPrice.toLocaleString() %></strong></div>
+      </div>
+      <div class="bd-item">
+        <i class="fa fa-calendar-plus"></i>
+        <div><span>Booked On</span><strong><%= new Date(booking.createdAt).toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'}) %></strong></div>
+      </div>
+    </div>
+
+    <% if (booking.specialRequests) { %>
+    <div class="bd-notes">
+      <h4><i class="fa fa-comment"></i> Special Requests</h4>
+      <p><%= booking.specialRequests %></p>
+    </div>
+    <% } %>
+
+    <div class="bd-actions">
+      <a href="/trips/<%= booking.trip._id %>" class="btn-ghost-sm">View Trip Details</a>
+      <% if (booking.status !== 'cancelled') { %>
+        <form action="/bookings/cancel/<%= booking._id %>" method="POST" onsubmit="return confirm('Are you sure you want to cancel this booking?')">
+          <button type="submit" class="btn-cancel">Cancel Booking</button>
+        </form>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

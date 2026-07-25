@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HTML Text Formatting Tags</title>
+
+<style>
+:root {
+    --bg: #fefae0;
+    --card: #ffffff;
+    --text: #344e41;
+    --header: #3a5a40;
+    --hover: #edf6f9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    padding: 40px;
+    color: var(--text);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--header);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+th {
+    background: var(--header);
+    color: white;
+    padding: 16px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e9edc9;
+}
+
+tr:hover {
+    background: var(--hover);
+}
+
+/* Badge */
+.badge {
+    padding: 5px 14px;
+    border-radius: 18px;
+    font-size: 13px;
+    font-family: monospace;
+    color: #ffffff;
+}
+
+/* Colors */
+.b1 { background:#e76f51; }
+.b2 { background:#2a9d8f; }
+.b3 { background:#f4a261; }
+.b4 { background:#457b9d; }
+.b5 { background:#6a4c93; }
+.b6 { background:#bc6c25; }
+.b7 { background:#8d99ae; }
+.b8 { background:#495057; }
+.b9 { background:#3a5a40; }
+.b10{ background:#1d3557; }
+.b11{ background:#588157; }
+.b12{ background:#264653; }
+.b13{ background:#6c757d; }
+.b14{ background:#2b9348; }
+.b15{ background:#9c6644; }
+
+code, pre {
+    background: #faedcd;
+    padding: 4px;
+    border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>HTML Text Formatting Tags</h1>
+
+<table>
+<tr>
+    <th>Tag</th>
+    <th>Description</th>
+    <th>Example Output</th>
+</tr>
+
+<tr><td><span class="badge b1">&lt;b&gt;</span></td><td>Bold text</td><td><b>Bold</b></td></tr>
+<tr><td><span class="badge b2">&lt;strong&gt;</span></td><td>Important text</td><td><strong>Strong</strong></td></tr>
+<tr><td><span class="badge b3">&lt;i&gt;</span></td><td>Italic text</td><td><i>Italic</i></td></tr>
+<tr><td><span class="badge b4">&lt;em&gt;</span></td><td>Emphasized text</td><td><em>Emphasis</em></td></tr>
+<tr><td><span class="badge b5">&lt;u&gt;</span></td><td>Underlined text</td><td><u>Underline</u></td></tr>
+<tr><td><span class="badge b6">&lt;mark&gt;</span></td><td>Highlighted text</td><td><mark>Mark</mark></td></tr>
+<tr><td><span class="badge b7">&lt;small&gt;</span></td><td>Small text</td><td><small>Small</small></td></tr>
+<tr><td><span class="badge b8">&lt;del&gt;</span></td><td>Deleted text</td><td><del>Deleted</del></td></tr>
+<tr><td><span class="badge b9">&lt;ins&gt;</span></td><td>Inserted text</td><td><ins>Inserted</ins></td></tr>
+<tr><td><span class="badge b10">&lt;sub&gt;</span></td><td>Subscript</td><td>H<sub>2</sub>O</td></tr>
+<tr><td><span class="badge b11">&lt;sup&gt;</span></td><td>Superscript</td><td>x<sup>2</sup></td></tr>
+<tr><td><span class="badge b12">&lt;code&gt;</span></td><td>Computer code</td><td><code>printf()</code></td></tr>
+<tr><td><span class="badge b13">&lt;pre&gt;</span></td><td>Preformatted text</td><td><pre>Line 1
+Line 2</pre></td></tr>
+<tr><td><span class="badge b14">&lt;kbd&gt;</span></td><td>Keyboard input</td><td><kbd>Ctrl + C</kbd></td></tr>
+<tr><td><span class="badge b15">&lt;samp&gt;</span></td><td>Sample output</td><td><samp>Hello</samp></td></tr>
+<tr><td><span class="badge b1">&lt;var&gt;</span></td><td>Variable text</td><td><var>x</var></td></tr>
+<tr><td><span class="badge b2">&lt;q&gt;</span></td><td>Short quotation</td><td><q>Quote</q></td></tr>
+<tr><td><span class="badge b3">&lt;blockquote&gt;</span></td><td>Block quotation</td><td><blockquote>Block quote</blockquote></td></tr>
+<tr><td><span class="badge b4">&lt;abbr&gt;</span></td><td>Abbreviation</td><td><abbr title="HyperText Markup Language">HTML</abbr></td></tr>
+<tr><td><span class="badge b5">&lt;cite&gt;</span></td><td>Work title</td><td><cite>Book Name</cite></td></tr>
+<tr><td><span class="badge b6">&lt;dfn&gt;</span></td><td>Definition term</td><td><dfn>HTML</dfn></td></tr>
+
+</table>
+
+</body>
+</html>

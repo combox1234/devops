@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Doctors | MediBook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/doctors.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fa-solid fa-notes-medical"></i> <a href="index.html">MediBook</a>
+        </div>
+        <ul class="nav-links" id="navLinks"></ul>
+        <div class="nav-actions" id="navActions"></div>
+    </nav>
+
+    <div class="page-header bg-light-blue">
+        <h1>Find a Doctor</h1>
+        <p>Search and filter doctors by department or name.</p>
+    </div>
+
+    <div class="container section">
+        <div class="search-filter-bar glass-card">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search doctor name or specialization...">
+            </div>
+            <div class="filter-box">
+                <div id="departmentPills" class="pills-container">
+                    <button class="pill active" data-value="">All</button>
+                    <button class="pill" data-value="Cardiology">Cardiology</button>
+                    <button class="pill" data-value="Dermatology">Dermatology</button>
+                    <button class="pill" data-value="Neurology">Neurology</button>
+                    <button class="pill" data-value="Orthopedics">Orthopedics</button>
+                    <button class="pill" data-value="Pediatrics">Pediatrics</button>
+                    <button class="pill" data-value="Gynecology">Gynecology</button>
+                    <button class="pill" data-value="ENT">ENT</button>
+                    <button class="pill" data-value="General Medicine">General Medicine</button>
+                    <button class="pill" data-value="Ophthalmology">Ophthalmology</button>
+                    <button class="pill" data-value="Dentistry">Dentistry</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="doctors-grid" id="doctorsContainer">
+            <!-- Populated via JS -->
+            <div class="loading">Loading doctors...</div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 MediBook Multispeciality Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/doctors.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | MediBook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fa-solid fa-notes-medical"></i> <a href="index.html">MediBook</a>
+        </div>
+        <ul class="nav-links" id="navLinks"></ul>
+        <div class="nav-actions" id="navActions"></div>
+    </nav>
+
+    <div class="container section">
+        <div class="booking-layout">
+            <!-- Doctor Info Column -->
+            <div class="doctor-side">
+                <div class="doctor-profile-card glass-card" id="doctorProfile">
+                    <div class="loading">Loading doctor info...</div>
+                </div>
+            </div>
+
+            <!-- Booking Column -->
+            <div class="booking-side">
+                <div class="calendar-card glass-card">
+                    <div class="calendar-header">
+                        <button id="prevMonth" class="btn btn-secondary"><i class="fa-solid fa-chevron-left"></i></button>
+                        <h3 id="monthYear">...</h3>
+                        <button id="nextMonth" class="btn btn-secondary"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-days">
+                        <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- populated via js -->
+                    </div>
+                </div>
+
+                <div class="slots-card glass-card">
+                    <h3>Available Slots</h3>
+                    <p class="text-light" id="selectedDateText">Select a date from the calendar</p>
+                    
+                    <div class="slots-grid" id="slotsGrid">
+                        <!-- slots populated via js -->
+                    </div>
+
+                    <div class="booking-form" id="bookingForm" style="display:none; margin-top:24px;">
+                        <div class="form-group">
+                            <label>Reason for Visit (Notes)</label>
+                            <textarea id="notes" class="form-control" rows="3" placeholder="Briefly describe your symptoms or reason for visit..."></textarea>
+                        </div>
+                        <button id="confirmBtn" class="btn btn-primary" style="width:100%">Confirm Booking</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>

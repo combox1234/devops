@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header class="top-nav">
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="cart.html">🛒 Cart (<span id="cartCount">0</span>)</a>
+  </nav>
+</header>
+
+<div id="productView" class="product-page"></div>
+
+<script>
+const data = JSON.parse(localStorage.getItem("currentProduct"));
+if(!data){
+  window.location.href = "shop.html";
+}
+
+document.getElementById("productView").innerHTML = `
+  <div class="product-layout">
+
+    <div class="product-image">
+      <img src="${data.img}">
+    </div>
+
+    <div class="product-info">
+      <h1>${data.name}</h1>
+      <p class="price">₹${data.price}</p>
+
+      <p class="desc">
+        Handcrafted with traditional Indian techniques,
+        designed to bring warmth and elegance into modern homes.
+      </p>
+
+      <button class="buy-btn" onclick="addToCartFromProduct()">
+        Add to Cart
+      </button>
+    </div>
+
+  </div>
+`;
+
+function addToCartFromProduct(){
+  let cart = getCart();
+
+  const existing = cart.find(i => i.name === data.name);
+
+  if(existing){
+    existing.qty += 1;
+  } else {
+    cart.push({...data, qty:1});
+  }
+
+  saveCart(cart);
+  updateCartCount();
+   const toast = document.createElement("div");
+  toast.textContent = "Added to cart 🛒";
+
+  toast.style.cssText = `
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #8b5a3c;
+    color: white;
+    padding: 14px 26px;
+    border-radius: 40px;
+    font-size: 15px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: .4s ease;
+  `;
+  document.body.appendChild(toast);
+
+  requestAnimationFrame(()=>{
+    toast.style.opacity = 1;
+    toast.style.transform = "translateY(0)";
+  });
+
+  setTimeout(()=>{
+    toast.style.opacity = 0;
+    toast.style.transform = "translateY(20px)";
+    setTimeout(()=>toast.remove(),400);
+  },2000);
+}
+
+</script>
+
+
+<script src="shop.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

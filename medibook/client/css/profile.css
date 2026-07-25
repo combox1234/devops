@@ -1,0 +1,128 @@
+/* Profile page styles */
+body {
+    background-color: var(--bg-light);
+}
+
+.profile-banner {
+    height: 250px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, #1e88e5 100%);
+    width: 100%;
+}
+
+.profile-container {
+    max-width: 800px;
+    margin: -100px auto 60px;
+    padding: 0 5%;
+    position: relative;
+    z-index: 10;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.profile-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-color: var(--white);
+    border: 4px solid var(--white);
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    font-weight: bold;
+    margin: 0 auto 16px;
+    box-shadow: var(--shadow-md);
+}
+
+.stats-row {
+    display: flex;
+    justify-content: space-around;
+    padding: 32px 24px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    color: var(--text-light);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+/* Vertical Timeline */
+.timeline-section h2 {
+    margin-bottom: 24px;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--border-color);
+}
+
+.timeline-item {
+    position: relative;
+    padding: 24px;
+    margin-bottom: 24px;
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -36px;
+    top: 30px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--primary-hover);
+}
+
+.timeline-item.cancelled::before {
+    background-color: var(--error-color);
+    box-shadow: 0 0 0 2px var(--error-color);
+}
+
+.timeline-item.pending::before {
+    background-color: var(--warning-color);
+    box-shadow: 0 0 0 2px var(--warning-color);
+}
+
+.timeline-date {
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.timeline-content h3 {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | MediBook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="admin-body">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-notes-medical"></i> MediBook Admin
+            </div>
+            <ul class="sidebar-nav">
+                <li class="active"><a href="#stats"><i class="fa-solid fa-chart-pie"></i> Overview</a></li>
+                <li><a href="#appointments"><i class="fa-solid fa-calendar-check"></i> Appointments</a></li>
+                <li><a id="logoutAdmin" href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h2>Dashboard Overview</h2>
+                <div class="admin-profile">
+                    <div class="avatar-sm">A</div>
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <div class="stats-grid" id="statsGrid">
+                <div class="loading">Loading stats...</div>
+            </div>
+
+            <!-- CSS Bar Chart -->
+            <div class="chart-section glass-card">
+                <h3>Appointments Overview (CSS Chart)</h3>
+                <div class="css-chart" id="cssChart">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Appointments Table -->
+            <div class="table-section glass-card" id="appointments">
+                <h3>All Appointments</h3>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date & Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr><td colspan="5" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Add Doctor Section could go here -->
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<%- include('../partials/header') %>
+
+<div class="page-hero page-hero-sm">
+  <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1600')"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <h1>Explore Destinations</h1>
+    <p>Discover your perfect getaway from our curated collection of world-class trips</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <!-- FILTERS -->
+    <div class="filters-bar">
+      <form action="/trips" method="GET" class="filters-form" id="filtersForm">
+        <div class="filter-search">
+          <i class="fa fa-search"></i>
+          <input type="text" name="search" placeholder="Search destinations..." value="<%= filters.search || '' %>">
+        </div>
+        <div class="filter-group">
+          <select name="category" onchange="this.form.submit()">
+            <option value="">All Categories</option>
+            <% categories.forEach(cat => { %>
+              <option value="<%= cat %>" <%= filters.category === cat ? 'selected' : '' %>><%= cat %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="filter-group">
+          <select name="duration" onchange="this.form.submit()">
+            <option value="">Any Duration</option>
+            <option value="short" <%= filters.duration === 'short' ? 'selected' : '' %>>Short (≤5 days)</option>
+            <option value="medium" <%= filters.duration === 'medium' ? 'selected' : '' %>>Medium (6–10 days)</option>
+            <option value="long" <%= filters.duration === 'long' ? 'selected' : '' %>>Long (11+ days)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary-sm">Search</button>
+        <% if (Object.keys(filters).some(k => filters[k])) { %>
+          <a href="/trips" class="btn-ghost-sm">Clear</a>
+        <% } %>
+      </form>
+    </div>
+
+    <!-- CATEGORY PILLS -->
+    <div class="category-pills">
+      <a href="/trips" class="pill <%= !filters.category ? 'pill-active' : '' %>">All</a>
+      <% categories.forEach(cat => { %>
+        <a href="/trips?category=<%= cat %>" class="pill <%= filters.category === cat ? 'pill-active' : '' %>"><%= cat %></a>
+      <% }) %>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results-header">
+      <p><strong><%= trips.length %></strong> trip<%= trips.length !== 1 ? 's' : '' %> found</p>
+    </div>
+
+    <% if (trips.length === 0) { %>
+      <div class="empty-state">
+        <i class="fa fa-map-location-dot"></i>
+        <h3>No trips found</h3>
+        <p>Try adjusting your filters or search term.</p>
+        <a href="/trips" class="btn-primary">View All Trips</a>
+      </div>
+    <% } else { %>
+      <div class="trips-grid">
+        <% trips.forEach(trip => { %>
+        <a href="/trips/<%= trip._id %>" class="trip-card">
+          <div class="trip-img" style="background-image: url('<%= trip.image %>')">
+            <span class="trip-badge"><%= trip.category %></span>
+            <% if (trip.featured) { %><span class="trip-featured">✦ Featured</span><% } %>
+          </div>
+          <div class="trip-body">
+            <div class="trip-rating">
+              <i class="fa fa-star"></i> <%= trip.rating %> (<%= trip.reviewCount %>)
+            </div>
+            <h3><%= trip.title %></h3>
+            <p class="trip-loc"><i class="fa fa-location-dot"></i> <%= trip.destination %>, <%= trip.country %></p>
+            <p class="trip-desc"><%= trip.description.substring(0, 100) %>...</p>
+            <div class="trip-footer">
+              <div class="trip-meta">
+                <span><i class="fa fa-clock"></i> <%= trip.duration %>d</span>
+                <span><i class="fa fa-users"></i> Max <%= trip.maxGuests %></span>
+              </div>
+              <div class="trip-price">
+                <span>from</span><strong>$<%= trip.price.toLocaleString() %></strong>
+              </div>
+            </div>
+          </div>
+        </a>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

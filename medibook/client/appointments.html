@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Appointments | MediBook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .appointments-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 5%;
+        }
+        .page-header {
+            margin-bottom: 32px;
+        }
+        .appointment-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px;
+            margin-bottom: 16px;
+            transition: all 0.3s;
+        }
+        .appointment-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .apt-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .date-box {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 100px;
+        }
+        .date-box .month { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; }
+        .date-box .day { font-size: 1.5rem; font-weight: bold; line-height: 1; margin: 4px 0; }
+        .date-box .time { font-size: 0.75rem; }
+        
+        .doc-details h3 { font-size: 1.1rem; margin-bottom: 4px; color: var(--text-dark); }
+        .doc-details .dept { font-size: 0.9rem; color: var(--text-light); margin-bottom: 8px; }
+        
+        .apt-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-end;
+        }
+        
+        @media (max-width: 768px) {
+            .appointment-card { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .apt-actions { width: 100%; align-items: flex-start; flex-direction: row; justify-content: space-between;}
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fa-solid fa-notes-medical"></i> <a href="index.html">MediBook</a>
+        </div>
+        <ul class="nav-links" id="navLinks"></ul>
+        <div class="nav-actions" id="navActions"></div>
+    </nav>
+
+    <div class="appointments-container">
+        <div class="page-header">
+            <h2>My Appointments</h2>
+            <p class="text-light">Manage your upcoming and past appointments.</p>
+        </div>
+
+        <div id="appointmentsList">
+            <div class="loading">Loading appointments...</div>
+        </div>
+    </div>
+
+    <div id="cancelModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 class="modal-title">Cancel Appointment</h3>
+            <p class="modal-body">Are you sure you want to cancel this appointment? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="keepAptBtn">Keep Appointment</button>
+                <button class="btn btn-primary" style="background-color: var(--error-color);" id="confirmCancelBtn">Yes, Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/appointments.js"></script>
+</body>
+</html>

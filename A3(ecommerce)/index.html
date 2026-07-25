@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<script>
+function goToCategory(cat){
+  window.location.href = `shop.html?category=${cat}`;
+}
+</script>
+
+<body>
+
+  <header class="top-nav">
+  
+ <nav class="nav-links">
+  <a href="#categories">Categories</a>
+  <a href="#about">About Us</a>
+
+  <a href="cart.html" class="cart-link">
+ 🛒 <span id="cartCount">0</span>
+</a>
+
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+    <h1 class="brand">आंगण</h1>
+    <h2>Handcrafted Indian Home Décor</h2>
+    <p>Where tradition meets modern elegance</p>
+
+    <!-- scrolls to bestseller ribbon -->
+    <a href="#bestsellers" class="hero-btn">Explore Collection</a>
+  </div>
+</section>
+
+<section class="featured fade-section" id="bestsellers">
+
+
+  <h2>Our Bestsellers</h2>
+
+  <div class="ribbon-wrapper">
+    <div class="ribbon">
+
+      <div class="ribbon-item" onclick="openBestseller(13)">
+        <img src="images/lamps/lamp.jpg">
+        <p>Brass Lamp</p>
+      </div>
+
+      <div class="ribbon-item" onclick="openBestseller(24)">
+        <img src="images/wall/wallart.jpg">
+        <p>Wall Hanging</p>
+      </div>
+
+      <div class="ribbon-item" onclick="openBestseller(1)">
+        <img src="images/pottery/tulsi.jpg">
+        <p>Terracotta Vase</p>
+      </div>
+
+      <div class="ribbon-item" onclick="openBestseller(10)">
+        <img src="images/textile/floral.jpg">
+        <p>Cushion Cover</p>
+      </div>
+
+      <div class="ribbon-item" onclick="openBestseller(7)">
+        <img src="images/textile/rug.jpg">
+        <p>Handwoven Rug</p>
+      </div>
+
+      <!-- duplicate for smooth infinite scroll -->
+      <div class="ribbon-item" onclick="openBestseller(13)">
+        <img src="images/lamps/lamp.jpg">
+        <p>Brass Lamp</p>
+      </div>
+
+      <div class="ribbon-item" onclick="openBestseller(24)">
+        <img src="images/wall/wallart.jpg">
+        <p>Wall Hanging</p>
+      </div>
+
+      <div class="ribbon-item" onclick="openBestseller(1)">
+        <img src="images/pottery/pottery.jpg">
+        <p>Terracotta Vase</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="categories fade-section" id="categories">
+
+
+  <h2>Shop by Craft</h2>
+
+  <div class="arch-grid">
+
+    <div class="arch" onclick="goToCategory('lamps')">
+
+      <img src="images/lamps/lamp.jpg" alt="Lamps">
+      <span>Lamps & Candleware</span>
+    </div>
+
+    <div class="arch" onclick="goToCategory('pottery')">
+
+      <img src="images/pottery/pottery.jpg" alt="Pottery">
+      <span>Pottery & Ceramics</span>
+    </div>
+
+    <div class="arch" onclick="goToCategory('textiles')">
+
+      <img src="images/textile/floral.jpg" alt="Textiles">
+      <span>Textiles & Cushions</span>
+    </div>
+
+    <div class="arch" onclick="goToCategory('wallart')">
+
+      <img src="images/wall/walldecor.jpg" alt="Wall Art">
+      <span>Wall Art & Hangings</span>
+    </div>
+
+  </div>
+</section>
+<section id="about" class="about">
+
+  <div class="about-wrapper">
+
+    <div class="about-image">
+      <img src="images/about.jpg" alt="Indian craftsmanship">
+    </div>
+
+    <div class="about-content">
+      <h2>Our Story</h2>
+
+      <p>
+        At आंगण, we celebrate the soul of Indian craftsmanship.
+        Each piece is thoughtfully handcrafted by skilled artisans,
+        blending timeless traditions with modern living.
+      </p>
+
+      <p>
+        Our creations are not just décor — they are stories of culture,
+        patience, and beauty designed to bring warmth into your home.
+      </p>
+
+      <div class="about-values">
+        <span>Handcrafted</span>
+        <span>Authentic</span>
+        <span>Sustainable</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<script src="script.js"></script>
+
+</body>
+</html>

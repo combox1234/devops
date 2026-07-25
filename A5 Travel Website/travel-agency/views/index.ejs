@@ -1,0 +1,168 @@
+<%- include('partials/header') %>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600')"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tag">✦ Your journey begins here</span>
+    <h1 class="hero-title">Pack your bags,<br><em>let's go somewhere amazing</em></h1>
+    <p class="hero-sub">Hidden gems, breathtaking views, unforgettable adventures —<br></p>
+    <div class="hero-search">
+      <form action="/trips" method="GET" class="search-bar">
+        <div class="search-field">
+          <i class="fa fa-search"></i>
+          <input type="text" name="search" placeholder="Where do you want to go?">
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field">
+          <i class="fa fa-layer-group"></i>
+          <select name="category">
+            <option value="">All Categories</option>
+            <option value="Beach">Beach</option>
+            <option value="Mountain">Mountain</option>
+            <option value="City">City</option>
+            <option value="Nature">Nature</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Romantic">Romantic</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-search">Search <i class="fa fa-arrow-right"></i></button>
+      </form>
+    </div>
+  </div>
+  <div class="hero-scroll"><span></span></div>
+</section>
+
+<section class="stats-ribbon">
+  <div class="container stats-row">
+    <div class="stat-box">
+      <h3>500+</h3>
+      <p>Destinations</p>
+    </div>
+
+    <div class="stat-box">
+      <h3>12k+</h3>
+      <p>Happy Travelers</p>
+    </div>
+
+    <div class="stat-box">
+      <h3>98%</h3>
+      <p>Satisfaction Rate</p>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="section" id="destinations">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-tag">Popular Destinations</span>
+        <h2 class="section-title">Most loved places<br>around the world</h2>
+      </div>
+      <a href="/trips" class="btn-text">View all <i class="fa fa-arrow-right"></i></a>
+    </div>
+
+    <div class="dest-grid">
+      <% allTrips.slice(0,6).forEach((trip, i) => { %>
+      <a href="/trips/<%= trip._id %>" class="dest-card <%= i === 0 ? 'card-large' : '' %>">
+        <div class="dest-img" style="background-image: url('<%= trip.image %>')"></div>
+        <div class="dest-overlay"></div>
+        <div class="dest-info">
+          <span class="dest-category"><%= trip.category %></span>
+          <h3><%= trip.title %></h3>
+          <p class="dest-loc"><i class="fa fa-location-dot"></i> <%= trip.destination %>, <%= trip.country %></p>
+          <div class="dest-meta">
+            <span class="dest-price">from $<%= trip.price.toLocaleString() %></span>
+            <span class="dest-rating"><i class="fa fa-star"></i> <%= trip.rating %></span>
+          </div>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section section-alt" id="about">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-text">
+        <span class="section-tag">Why Voyara?</span>
+        <h2 class="section-title">We ensure your travel process is perfectly accommodated.</h2>
+        <p>We handle every detail so you can focus entirely on the joy of discovery. From curated itineraries to 24/7 support — we've got you covered.</p>
+        <a href="/trips" class="btn-primary">Explore Packages</a>
+      </div>
+      <div class="why-features">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa fa-crown"></i></div>
+          <h4>Best Travel Provider</h4>
+          <p>Your memories are our priority. We ensure every aspect of your vacation is flawless and unforgettable.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa fa-wand-magic-sparkles"></i></div>
+          <h4>Personalized Service</h4>
+          <p>We know your interests come first. Every itinerary is crafted specifically to match your travel style.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa fa-shield-halved"></i></div>
+          <h4>Trouble-Free Journey</h4>
+          <p>Our comprehensive service means you don't have to worry about a thing — we handle it all for you.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa fa-headset"></i></div>
+          <h4>24/7 Support</h4>
+          <p>Wherever you are in the world, our expert team is always just a call away to assist you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PACKAGES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-tag">Featured Packages</span>
+        <h2 class="section-title">Handpicked experiences<br>just for you</h2>
+      </div>
+      <a href="/trips" class="btn-text">See all packages <i class="fa fa-arrow-right"></i></a>
+    </div>
+    <div class="featured-wrapper">
+  <div class="featured-scroll">
+      <% featuredTrips.forEach(trip => { %>
+      <a href="/trips/<%= trip._id %>" class="pkg-card">
+        <div class="pkg-img" style="background-image: url('<%= trip.image %>')">
+          <span class="pkg-category"><%= trip.category %></span>
+          <div class="pkg-overlay"></div>
+        </div>
+        <div class="pkg-body">
+          <div class="pkg-rating">
+            <% for(let i=0; i<5; i++) { %><i class="fa fa-star<%= i < Math.floor(trip.rating) ? '' : '-half-stroke' %>"></i><% } %>
+            <span>(<%= trip.reviewCount %> reviews)</span>
+          </div>
+          <h3><%= trip.title %></h3>
+          <p class="pkg-loc"><i class="fa fa-location-dot"></i> <%= trip.destination %>, <%= trip.country %></p>
+          <div class="pkg-footer">
+            <div class="pkg-info">
+              <span><i class="fa fa-clock"></i> <%= trip.duration %> days</span>
+              <span><i class="fa fa-users"></i> Max <%= trip.maxGuests %></span>
+            </div>
+            <div class="pkg-price">
+              <span>from</span>
+              <strong>$<%= trip.price.toLocaleString() %></strong>
+            </div>
+          </div>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+
+
+<%- include('partials/footer') %>

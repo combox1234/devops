@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | MediBook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fa-solid fa-notes-medical"></i> <a href="index.html">MediBook</a>
+        </div>
+        <ul class="nav-links" id="navLinks"></ul>
+        <div class="nav-actions" id="navActions"></div>
+    </nav>
+
+    <!-- Full page profile layout -->
+    <div class="profile-banner"></div>
+    
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar" id="userAvatar">U</div>
+            <h1 id="userName">User Name</h1>
+            <p id="userEmail" class="text-light">user@example.com</p>
+            <span class="status-badge status-confirmed" style="margin-top:8px; display:inline-block">Patient</span>
+        </div>
+
+        <div class="stats-row glass-card">
+            <div class="stat-item">
+                <div class="stat-value" id="statTotal">0</div>
+                <div class="stat-label">Total Appointments</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="statUpcoming" style="color:var(--primary-color)">0</div>
+                <div class="stat-label">Upcoming</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="statCancelled" style="color:var(--error-color)">0</div>
+                <div class="stat-label">Cancelled</div>
+            </div>
+        </div>
+
+        <div class="timeline-section">
+            <h2>Appointment History</h2>
+            <div class="timeline" id="timelineList">
+                <div class="loading">Loading timeline...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
